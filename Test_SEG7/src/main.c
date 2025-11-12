@@ -46,11 +46,11 @@ void sw2seg() {
     u32 switch_value;
     u8 digit_anode_mask;
     int i;
-    
-    switch_value = XGpio_DiscreteRead(&Switches_Gpio, SWITCHES_CHANNEL);
 
     while (1) {
         
+        switch_value = XGpio_DiscreteRead(&Switches_Gpio, SWITCHES_CHANNEL);
+
         // AN0 est le digit de poids faible (LSB), affichant le quartet 0
         // AN3 est le digit de poids fort (MSB), affichant le quartet 3
 
@@ -67,7 +67,9 @@ void sw2seg() {
     }
 }
 
-int main(void){
+int main(void)
+{
+    print("===== Starting Execution =====");
 
     XGpio_Initialize(&Seg_Gpio, XPAR_AXI_GPIO_1_BASEADDR);
     XGpio_SetDataDirection(&Seg_Gpio, SEG_CHANNEL, 0x0000);

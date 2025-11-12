@@ -14,12 +14,12 @@ XGpio Switches_Gpio;
 #define ANODE_CHANNEL 2
 #define SWITCHES_CHANNEL 1
 
-#define REFRESH_PERIOD_US 1000 
+#define REFRESH_PERIOD_US 16000 
 #define DIGIT_TIME_US (REFRESH_PERIOD_US / 4)
 
 #define MESSAGE_LENGTH 10
 #define DISPLAY_TIME_US 500000
-#define ANIMATION_DELAY_MS 200
+#define ANIMATION_DELAY_MS 300
 
 // --- Table de Codage des Segments (Cathodes) ---
 /*
@@ -28,7 +28,7 @@ XGpio Switches_Gpio;
  * Anode Commune : Mettre le bit du segment à '0' pour l'allumer.
 */
 
-const u8 SEG_TABLE[9] = {
+const u8 SEG_TABLE[8] = {
     //   0b0GFEDCBA
     0b10001001, // H : G, F, E, C, B allumés
     0b10000110, // E : G, F, E, D, A allumés
@@ -41,7 +41,7 @@ const u8 SEG_TABLE[9] = {
 };
 
 const u8 MESSAGE_CODES[MESSAGE_LENGTH] = {
-    1,2,3,3,4,5,6,7,6,8
+    0,1,2,2,3,4,5,6,5,7
 //  H E L L O _ 2 0 2 5
 };
 
@@ -72,7 +72,7 @@ void hello2seg() {
  */
 void afficher_hello(int position) {
     for (int i = 0; i < 4; i++) {        
-        int char_index = position + (3 - i);
+        int char_index = position + (i);
         u8 segment_code;
         
         if (char_index >= 0 && char_index < MESSAGE_LENGTH) {
@@ -117,6 +117,7 @@ void Animer_message() {
 
 int main(void)
 {
+    print("===== Starting Execution =====");
 
     XGpio_Initialize(&Seg_Gpio, XPAR_AXI_GPIO_1_BASEADDR);
     XGpio_SetDataDirection(&Seg_Gpio, SEG_CHANNEL, 0x0000);

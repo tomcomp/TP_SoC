@@ -81,7 +81,7 @@ void Cheniller() {
             }
             led_state >>= 1;
             if (direction == 1) {
-                led_state <<= 2;
+                led_state = 0x0001;
             }
         }
 
@@ -102,9 +102,9 @@ int main()
 
     print("Initialisation GPIO reussie. Debut des tests.\n\r");
 
-    testLeds();
-    // switch2leds();
-    // Cheniller();
+    //testLeds();
+    //switch2leds();
+     Cheniller();
 
     return 0;
 }
