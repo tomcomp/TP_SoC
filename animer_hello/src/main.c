@@ -19,6 +19,7 @@ XGpio Switches_Gpio;
 
 #define MESSAGE_LENGTH 10
 #define DISPLAY_TIME_US 500000
+#define ANIMATION_DELAY_MS 200
 
 // --- Table de Codage des Segments (Cathodes) ---
 /*
@@ -66,25 +67,67 @@ void hello2seg() {
     XGpio_DiscreteWrite(&Anode_Gpio, ANODE_CHANNEL, 0xF);
 }
 
-void afficher_hello(int position){
-    for (int i = 0; i < 4; i++) {
-        int char_index = position + (3-i);
+/**
+ * @brief Affiche 4 caractères du message sur les 4 afficheurs.
+ */
+void afficher_hello(int position) {
+    for (int i = 0; i < 4; i++) {        
+        int char_index = position + (3 - i);
+        u8 segment_code;
         
+        if (char_index >= 0 && char_index < MESSAGE_LENGTH) {
+            segment_code = SEG_TABLE[MESSAGE_CODES[char_index]];
+        } else {
+            segment_code = SEG_TABLE[4]; // Indice 14 = Espace (0xFF)
+        }
+        
+        XGpio_DiscreteWrite(&Seg_Gpio, SEG_CHANNEL, segment_code);
+    
+        u8 digit_anode_mask = ~(1 << (3 - i)) & 0xF; 
+        
+        XGpio_DiscreteWrite(&Anode_Gpio, ANODE_CHANNEL, digit_anode_mask);
+
+        usleep(DIGIT_TIME_US); 
+    }
+}
+
+/**
+ * @brief Anime le message "HELLO 2025" selon le sens spécifié.
+ * Le défilement est continu (boucle infinie).
+ *
+ * @param sens Sens de l'animation: 1 (Droite->Gauche, décalage vers la gauche), 
+ * -1 (Gauche->Droite, décalage vers la droite).
+ */
+void Animer_message() {
+    int position;
+    int max_position;
+    int min_position;
+
+    min_position = -(4);
+    max_position = MESSAGE_LENGTH; 
+
+    while (1) {
+        for (position = min_position; position <= max_position; position++) {
+            for(int i = 0; i < (ANIMATION_DELAY_MS * 1000) / REFRESH_PERIOD_US; i++) {
+                afficher_hello(position);
+            }
+        }
     }
 }
 
 int main(void)
 {
 
-    XGpio_Initialize(&Seg_Gpio, 1);
+    XGpio_Initialize(&Seg_Gpio, XPAR_AXI_GPIO_1_BASEADDR);
     XGpio_SetDataDirection(&Seg_Gpio, SEG_CHANNEL, 0x0000);
 
-    XGpio_Initialize(&Anode_Gpio, 0);
+    XGpio_Initialize(&Anode_Gpio, XPAR_AXI_GPIO_0_BASEADDR);
     XGpio_SetDataDirection(&Anode_Gpio, ANODE_CHANNEL, 0x0000);
 
-    XGpio_Initialize(&Switches_Gpio, 2);
+    XGpio_Initialize(&Switches_Gpio, XPAR_AXI_GPIO_2_BASEADDR);
     XGpio_SetDataDirection(&Switches_Gpio, SWITCHES_CHANNEL, 0xFFFF);
 
+    Animer_message();
     
 
     return 0;

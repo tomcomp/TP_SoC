@@ -23,3 +23,5 @@ comp.build()
 comp = client.get_component(name="animer_hello")
 comp.build()
 
+comp.build()
+
