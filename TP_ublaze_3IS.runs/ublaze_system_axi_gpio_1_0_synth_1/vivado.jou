@@ -1,0 +1,24 @@
+#-----------------------------------------------------------
+# Vivado v2025.1 (64-bit)
+# SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+# IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+# SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+# Start of session at: Tue Nov  4 12:09:39 2025
+# Process ID         : 3188
+# Current directory  : C:/Users/tomco/Vivado/TP_ublaze_3IS/TP_ublaze_3IS.runs/ublaze_system_axi_gpio_1_0_synth_1
+# Command line       : vivado.exe -log ublaze_system_axi_gpio_1_0.vds -product Vivado -mode batch -messageDb vivado.pb -notrace -source ublaze_system_axi_gpio_1_0.tcl
+# Log file           : C:/Users/tomco/Vivado/TP_ublaze_3IS/TP_ublaze_3IS.runs/ublaze_system_axi_gpio_1_0_synth_1/ublaze_system_axi_gpio_1_0.vds
+# Journal file       : C:/Users/tomco/Vivado/TP_ublaze_3IS/TP_ublaze_3IS.runs/ublaze_system_axi_gpio_1_0_synth_1\vivado.jou
+# Running On         : serge
+# Platform           : Windows Server 2016 or Windows 10
+# Operating System   : 26100
+# Processor Detail   : AMD Ryzen 7 5700U with Radeon Graphics         
+# CPU Frequency      : 1797 MHz
+# CPU Physical cores : 8
+# CPU Logical cores  : 16
+# Host memory        : 15915 MB
+# Swap memory        : 6174 MB
+# Total Virtual      : 22089 MB
+# Available Virtual  : 9643 MB
+#-----------------------------------------------------------
+source ublaze_system_axi_gpio_1_0.tcl -notrace

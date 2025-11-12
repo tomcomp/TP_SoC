@@ -1,0 +1,18 @@
+
+*** Running vivado
+    with args -log ublaze_system_ilmb_v10_0.vds -m64 -product Vivado -mode batch -messageDb vivado.pb -notrace -source ublaze_system_ilmb_v10_0.tcl
+
+
+
+****** Vivado v2025.1 (64-bit)
+  **** SW Build 6140274 on Thu May 22 00:12:29 MDT 2025
+  **** IP Build 6138677 on Thu May 22 03:10:11 MDT 2025
+  **** SharedData Build 6139179 on Tue May 20 17:58:58 MDT 2025
+  **** Start of session at: Tue Nov  4 12:12:19 2025
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2025 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source ublaze_system_ilmb_v10_0.tcl -notrace
+create_project: Time (s): cpu = 00:00:14 ; elapsed = 00:00:10 . Memory (MB): peak = 497.129 ; gain = 213.828
+INFO: [IP_Flow 19-4838] Using cached IP synthesis design for IP ublaze_system_ilmb_v10_0, cache-ID = 7b7bbe644f3c81b5.
+INFO: [Common 17-206] Exiting Vivado at Tue Nov  4 12:12:41 2025...

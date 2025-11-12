@@ -1,0 +1,4 @@
+domain_path: C:\Users\tomco\Vivado\TP_ublaze_3IS\my_platform\export\my_platform\sw\standalone_microblaze_0
+app_src_dir: C:\Xilinx\2025.1\Vitis\data\embeddedsw\lib\sw_apps\empty_application
+template: empty_application
+lang: c
