@@ -14,7 +14,7 @@ XGpio Switches_Gpio;
 #define ANODE_CHANNEL 2
 #define SWITCHES_CHANNEL 1
 
-#define REFRESH_PERIOD_US 10000 
+#define REFRESH_PERIOD_US 1000 
 #define DIGIT_TIME_US (REFRESH_PERIOD_US / 4)
 
 #define MESSAGE_LENGTH 10
@@ -88,5 +88,5 @@ int main(void){
 
     sw2seg();
 
-    return 0
+    return 0;
 }

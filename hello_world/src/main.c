@@ -33,9 +33,7 @@
 XGpio Leds_Gpio;
 XGpio Switches_Gpio;
 
-/**
- * @brief Allume une LED sur deux (motif 0b1010...1010).
- */
+
 void testLeds(){
     u32 pattern = 0x5555; // 0101 0101 0101 0101
 
