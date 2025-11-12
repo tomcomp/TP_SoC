@@ -2,8 +2,8 @@
 
 #include "xgpio.h"
 #include "sleep.h"
+#include "xparameters.h"
 
-#include "platform.h"
 #include "xil_printf.h"
 
 XGpio Seg_Gpio;
@@ -73,9 +73,8 @@ void afficher_hello(int position){
     }
 }
 
-int main(void){
-
-
+int main(void)
+{
 
     XGpio_Initialize(&Seg_Gpio, 1);
     XGpio_SetDataDirection(&Seg_Gpio, SEG_CHANNEL, 0x0000);
@@ -86,7 +85,7 @@ int main(void){
     XGpio_Initialize(&Switches_Gpio, 2);
     XGpio_SetDataDirection(&Switches_Gpio, SWITCHES_CHANNEL, 0xFFFF);
 
-    sw2seg();
+    
 
     return 0;
 }

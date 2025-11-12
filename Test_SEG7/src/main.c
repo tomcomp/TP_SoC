@@ -2,8 +2,8 @@
 
 #include "xgpio.h"
 #include "sleep.h"
+#include "xparameters.h"
 
-#include "platform.h"
 #include "xil_printf.h"
 
 XGpio Seg_Gpio;
@@ -69,15 +69,13 @@ void sw2seg() {
 
 int main(void){
 
-
-
-    XGpio_Initialize(&Seg_Gpio, 1);
+    XGpio_Initialize(&Seg_Gpio, XPAR_AXI_GPIO_1_BASEADDR);
     XGpio_SetDataDirection(&Seg_Gpio, SEG_CHANNEL, 0x0000);
 
-    XGpio_Initialize(&Anode_Gpio, 0);
+    XGpio_Initialize(&Anode_Gpio, XPAR_AXI_GPIO_0_BASEADDR);
     XGpio_SetDataDirection(&Anode_Gpio, ANODE_CHANNEL, 0x0000);
 
-    XGpio_Initialize(&Switches_Gpio, 2);
+    XGpio_Initialize(&Switches_Gpio, XPAR_AXI_GPIO_2_BASEADDR);
     XGpio_SetDataDirection(&Switches_Gpio, SWITCHES_CHANNEL, 0xFFFF);
 
     sw2seg();

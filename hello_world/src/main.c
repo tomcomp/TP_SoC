@@ -21,8 +21,8 @@
 
 #include "xgpio.h"
 #include "sleep.h"
+#include "xparameters.h"
 
-#include "platform.h"
 #include "xil_printf.h"
 
 
@@ -92,14 +92,12 @@ void Cheniller() {
 
 int main()
 {
-    init_platform();
-
     print("===== Starting main.c =====");
 
-    XGpio_Initialize(&Leds_Gpio, 1);
+    XGpio_Initialize(&Leds_Gpio, XPAR_AXI_GPIO_1_BASEADDR);
     XGpio_SetDataDirection(&Leds_Gpio, LEDS_CHANNEL, 0x0000);
 
-    XGpio_Initialize(&Switches_Gpio, 2);
+    XGpio_Initialize(&Switches_Gpio, XPAR_AXI_GPIO_2_BASEADDR);
     XGpio_SetDataDirection(&Switches_Gpio, SWITCHES_CHANNEL, 0xFFFF);
 
     print("Initialisation GPIO reussie. Debut des tests.\n\r");
@@ -108,6 +106,5 @@ int main()
     // switch2leds();
     // Cheniller();
 
-    cleanup_platform();
     return 0;
 }
